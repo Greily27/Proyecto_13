@@ -1,0 +1,309 @@
+ :root {
+        --primary-dark: #1a1a2e;
+        --primary-accent: #e94560;
+        --secondary-accent: #0f3460;
+        --text-light: #eaeaea;
+        --text-muted: #a0a0a0;
+        --bg-gradient-start: #16213e;
+        --bg-gradient-end: #0f1419;
+        --shadow-strong: rgba(233, 69, 96, 0.3);
+        --shadow-subtle: rgba(0, 0, 0, 0.6);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Source Sans 3", sans-serif;
+        background: linear-gradient(
+          135deg,
+          var(--bg-gradient-start) 0%,
+          var(--bg-gradient-end) 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+            circle at 20% 80%,
+            rgba(233, 69, 96, 0.1) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(15, 52, 96, 0.15) 0%,
+            transparent 50%
+          );
+        animation: drift 20s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      @keyframes drift {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        50% {
+          transform: translate(30px, 30px) rotate(5deg);
+        }
+      }
+
+      .container {
+        max-width: 800px;
+        width: 100%;
+        position: relative;
+        z-index: 1;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 3rem;
+        animation: fadeInDown 0.8s ease-out;
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 900;
+        color: var(--text-light);
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.02em;
+        text-shadow: 2px 2px 20px var(--shadow-strong);
+      }
+
+      .header p {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        font-weight: 400;
+        letter-spacing: 0.03em;
+      }
+
+      .accordion {
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 16px;
+        padding: 1.5rem;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 20px 60px var(--shadow-subtle),
+          0 0 0 1px rgba(233, 69, 96, 0.1);
+      }
+
+      .accordion-item {
+        margin-bottom: 1rem;
+        border-radius: 12px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        animation: fadeInUp 0.6s ease-out backwards;
+      }
+
+      .accordion-item:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .accordion-item:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .accordion-item:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .accordion-item:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .accordion-item:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .accordion-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .accordion-item:hover {
+        border-color: rgba(233, 69, 96, 0.3);
+        background: rgba(255, 255, 255, 0.04);
+        transform: translateX(4px);
+      }
+
+      .accordion-item.active {
+        background: linear-gradient(
+          135deg,
+          rgba(233, 69, 96, 0.1) 0%,
+          rgba(15, 52, 96, 0.15) 100%
+        );
+        border-color: rgba(233, 69, 96, 0.4);
+        box-shadow: 0 8px 24px rgba(233, 69, 96, 0.2);
+      }
+
+      .accordion-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem 1.75rem;
+        cursor: pointer;
+        user-select: none;
+        position: relative;
+      }
+
+      .accordion-header::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 4px;
+        background: var(--primary-accent);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .accordion-item.active .accordion-header::before {
+        opacity: 1;
+      }
+
+      .accordion-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-light);
+        transition: color 0.3s ease;
+        flex: 1;
+        padding-right: 1rem;
+      }
+
+      .accordion-item.active .accordion-title {
+        color: var(--primary-accent);
+      }
+
+      .accordion-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(233, 69, 96, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        flex-shrink: 0;
+      }
+
+      .accordion-item.active .accordion-icon {
+        background: var(--primary-accent);
+        transform: rotate(180deg);
+      }
+
+      .accordion-icon svg {
+        width: 16px;
+        height: 16px;
+        stroke: var(--text-light);
+        stroke-width: 3;
+        transition: stroke 0.3s ease;
+      }
+
+      .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+          padding 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+        opacity: 0;
+      }
+
+      .accordion-item.active .accordion-content {
+        opacity: 1;
+      }
+
+      .accordion-content-inner {
+        padding: 0 1.75rem 1.5rem 1.75rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+        font-size: 1rem;
+      }
+
+      .accordion-content-inner p {
+        margin: 0;
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding: 1rem;
+        }
+
+        .header h1 {
+          font-size: 2rem;
+        }
+
+        .header {
+          margin-bottom: 2rem;
+        }
+
+        .accordion {
+          padding: 1rem;
+        }
+
+        .accordion-header {
+          padding: 1.25rem;
+        }
+
+        .accordion-title {
+          font-size: 1.1rem;
+        }
+
+        .accordion-content-inner {
+          padding: 0 1.25rem 1.25rem 1.25rem;
+          font-size: 0.95rem;
+        }
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 3rem;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        opacity: 0.7;
+        animation: fadeIn 1s ease-out 0.8s backwards;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 0.7;
+        }
+      }

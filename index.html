@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acordeón Interactivo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"/>
+      <link rel="stylesheet" href="main.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Preguntas Frecuentes</h1>
+        <p>Todo lo que necesitas saber</p>
+      </div>
+
+      <div class="accordion" id="accordion">
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h3 class="accordion-title">¿Qué es un componente de acordeón?</h3>
+            <div class="accordion-icon">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M19 9L12 16L5 9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              <p>
+                Un acordeón es un elemento de interfaz de usuario que permite
+                mostrar y ocultar contenido de forma organizada. Funciona
+                expandiendo una sección al hacer clic, mientras colapsa
+                automáticamente las demás secciones abiertas, manteniendo la
+                interfaz limpia y fácil de navegar.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h3 class="accordion-title">
+              ¿Cómo funciona la manipulación del DOM?
+            </h3>
+            <div class="accordion-icon">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M19 9L12 16L5 9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              <p>
+                La manipulación del DOM (Document Object Model) permite a
+                JavaScript interactuar dinámicamente con los elementos HTML de
+                una página. En este acordeón, utilizamos métodos como
+                addEventListener, classList.toggle y querySelector para detectar
+                clics, agregar o remover clases CSS, y crear interacciones
+                fluidas.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h3 class="accordion-title">¿Por qué usar transiciones CSS?</h3>
+            <div class="accordion-icon">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M19 9L12 16L5 9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              <p>
+                Las transiciones CSS proporcionan animaciones suaves y
+                eficientes sin necesidad de librerías adicionales. Utilizan la
+                aceleración por hardware del navegador, lo que resulta en un
+                rendimiento óptimo. En este proyecto, las transiciones crean
+                efectos visuales elegantes al expandir y contraer el contenido.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h3 class="accordion-title">¿Es responsive este diseño?</h3>
+            <div class="accordion-icon">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M19 9L12 16L5 9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              <p>
+                Absolutamente. Este acordeón está diseñado con un enfoque
+                mobile-first, utilizando media queries y unidades relativas como
+                rem y clamp(). Se adapta perfectamente a cualquier tamaño de
+                pantalla, desde dispositivos móviles hasta monitores de
+                escritorio, garantizando una experiencia óptima en todos los
+                dispositivos.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h3 class="accordion-title">¿Qué hace este código único?</h3>
+            <div class="accordion-icon">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M19 9L12 16L5 9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              <p>
+                Este acordeón combina una estética sofisticada con funcionalidad
+                robusta. Incluye animaciones de entrada escalonadas, efectos de
+                gradiente animados en el fondo, transiciones suaves con curvas
+                de Bézier personalizadas, y un sistema de diseño cohesivo con
+                variables CSS. Todo ello sin dependencias externas, usando solo
+                HTML, CSS y JavaScript vanilla.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">Proyecto 13: Componente de Acordeón</div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
